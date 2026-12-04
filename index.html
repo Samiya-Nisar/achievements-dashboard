@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Year in Review</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface-2: #1a1a26;
+    --border: #2a2a3a;
+    --text: #e4e4ed;
+    --text-muted: #8888a0;
+    --accent-1: #6366f1;
+    --accent-1-glow: rgba(99,102,241,0.15);
+    --accent-2: #06b6d4;
+    --accent-2-glow: rgba(6,182,212,0.15);
+    --accent-3: #f59e0b;
+    --accent-3-glow: rgba(245,158,11,0.15);
+    --accent-4: #10b981;
+    --accent-4-glow: rgba(16,185,129,0.15);
+    --gradient-1: linear-gradient(135deg, #6366f1, #8b5cf6);
+    --gradient-2: linear-gradient(135deg, #06b6d4, #22d3ee);
+    --gradient-3: linear-gradient(135deg, #f59e0b, #fbbf24);
+    --gradient-4: linear-gradient(135deg, #10b981, #34d399);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99,102,241,0.12), transparent),
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(6,182,212,0.08), transparent),
+      radial-gradient(ellipse 60% 50% at 20% 30%, rgba(245,158,11,0.06), transparent);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff 0%, #6366f1 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+  .hero .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .hero .name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 1rem;
+  }
+  .hero .role {
+    color: var(--accent-2);
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin-top: 0.25rem;
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-tab {
+    padding: 0.6rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+  .nav-tab:hover { border-color: var(--accent-1); color: var(--text); }
+  .nav-tab.active {
+    background: var(--accent-1);
+    border-color: var(--accent-1);
+    color: #fff;
+  }
+
+  /* Layout */
+  .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+  .section { display: none; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+  .section-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* Stats Row */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); border-color: var(--accent-1); }
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-card:nth-child(2) .stat-number { background: var(--gradient-2); -webkit-background-clip: text; background-clip: text; }
+  .stat-card:nth-child(3) .stat-number { background: var(--gradient-3); -webkit-background-clip: text; background-clip: text; }
+  .stat-card:nth-child(4) .stat-number { background: var(--gradient-4); -webkit-background-clip: text; background-clip: text; }
+  .stat-label { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem; font-weight: 500; }
+
+  /* Achievement Cards */
+  .achievements-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .achievement-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .achievement-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 4px 0 0 4px;
+  }
+  .achievement-card:hover {
+    border-color: var(--accent-1);
+    transform: translateX(4px);
+  }
+  .achievement-card.impact-high::before { background: var(--gradient-4); }
+  .achievement-card.impact-medium::before { background: var(--gradient-3); }
+  .achievement-card.impact-critical::before { background: var(--gradient-1); }
+
+  .achievement-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .achievement-description {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .achievement-meta {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  .tag-quarter { background: var(--accent-1-glow); border-color: rgba(99,102,241,0.3); color: var(--accent-1); }
+  .tag-impact { background: var(--accent-4-glow); border-color: rgba(16,185,129,0.3); color: var(--accent-4); }
+  .tag-collab { background: var(--accent-2-glow); border-color: rgba(6,182,212,0.3); color: var(--accent-2); }
+  .tag-category { background: var(--accent-3-glow); border-color: rgba(245,158,11,0.3); color: var(--accent-3); }
+
+  /* Appreciation Cards */
+  .appreciations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+  }
+  .appreciation-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    position: relative;
+    transition: all 0.25s;
+  }
+  .appreciation-card:hover {
+    border-color: var(--accent-3);
+    transform: translateY(-2px);
+  }
+  .appreciation-card .quote-mark {
+    font-size: 3rem;
+    line-height: 1;
+    background: var(--gradient-3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: Georgia, serif;
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    opacity: 0.4;
+  }
+  .appreciation-text {
+    font-style: italic;
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .appreciation-from {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .appreciation-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #fff;
+  }
+  .appreciation-name { font-weight: 600; font-size: 0.9rem; }
+  .appreciation-role { color: var(--text-muted); font-size: 0.8rem; }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-4));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.5rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 3px solid var(--accent-1);
+  }
+  .timeline-item:nth-child(2)::before { border-color: var(--accent-2); }
+  .timeline-item:nth-child(3)::before { border-color: var(--accent-3); }
+  .timeline-item:nth-child(4)::before { border-color: var(--accent-4); }
+  .timeline-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .timeline-title { font-weight: 600; margin-bottom: 0.25rem; }
+  .timeline-desc { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* Growth Section */
+  .growth-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .growth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.25s;
+  }
+  .growth-card:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+  .growth-card h4 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .growth-card p { color: var(--text-muted); font-size: 0.85rem; }
+  .skill-bar {
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 6px;
+    margin-top: 0.75rem;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1s ease;
+    width: 0;
+  }
+
+  /* Print */
+  @media print {
+    .nav-tabs { display: none; }
+    .section { display: block !important; page-break-inside: avoid; margin-bottom: 2rem; }
+    body { background: #fff; color: #111; }
+    .hero { min-height: auto; padding: 2rem; }
+    .hero h1 { -webkit-text-fill-color: #111; color: #111; font-size: 2rem; }
+    .achievement-card, .stat-card, .appreciation-card, .growth-card {
+      background: #f9f9f9; border-color: #ddd;
+    }
+    .stat-number { -webkit-text-fill-color: #333; }
+  }
+
+  /* Edit hint */
+  .edit-hint {
+    text-align: center;
+    padding: 1rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+  .edit-hint code {
+    background: var(--surface-2);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+  }
+
+  /* Floating particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>2026 Year in Review</h1>
+    <p class="subtitle">A year of impact, growth, and collaboration</p>
+    <p class="name">SAMIYA NISAR</p>
+    <p class="role">Software Engineer &bull; eXtollo</p>
+  </div>
+</header>
+
+<!-- ========== NAV ========== -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" data-tab="overview">Overview</button>
+  <button class="nav-tab" data-tab="technical">Technical</button>
+  <button class="nav-tab" data-tab="innovation">Innovation & Automation</button>
+  <button class="nav-tab" data-tab="non-technical">Non-Technical</button>
+  <button class="nav-tab" data-tab="appreciations">Appreciations</button>
+  <button class="nav-tab" data-tab="growth">Growth & Goals</button>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== OVERVIEW ==================== -->
+  <section class="section active" id="overview">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--accent-1-glow)">📊</div>
+      <div>
+        <h2>Year at a Glance</h2>
+        <p>Key numbers that tell the story</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">65</div>
+        <div class="stat-label">Story Points Delivered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Features Contributed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Appreciations Received</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Innovation Ideas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8-10</div>
+        <div class="stat-label">Org Initiatives Led</div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:1rem;font-weight:600;">Major Deliverables & Key Highlights</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-title">Multi-Hub Scaling – Feature-Level Ownership & Delivery</div>
+        <div class="timeline-desc">Took ownership of the Multi-Hub Scaling feature, driving feature refinement, 
+          breaking down the overall scope into actionable development stories, evaluating technical 
+          constraints and cost considerations, and preparing the implementation scope ahead of PI Planning. 
+          Contributed significantly to the underlying IPAM allocation, workspace deployment and routing implementations. 
+          The feature is nearing completion, with one remaining story before customer rollout.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-title">Customer-Focused Rule Expiration Notification Framework</div>
+        <div class="timeline-desc">Designed and implemented a reusable rule expiration notification 
+          mechanism to proactively inform customers about upcoming and expired whitelisting rules. 
+          Introduced multiple notification stages and a consolidated email structure, improving 
+          customer visibility and transparency. The generic implementation has also been adopted by 
+          other teams across the ART, extending its value beyond the original project.
+
+</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-title">On-Prem Upstream & Downstream Whitelisting Improvements</div>
+        <div class="timeline-desc">Identified a customer-facing clarity gap in the existing on-prem whitelisting 
+          experience and drove the separation of upstream and downstream whitelisting logic. 
+          Restructured the affected service endpoints, collaborated with the frontend team and 
+          ensured the respective options were clearly represented in the service catalog. 
+          Also resolved a critical P0 issue within a tight turnaround.</div>
+      </div>
+
+
+      <div class="timeline-item">
+        <div class="timeline-title">IP Allocation Foundation for Future Network Scalability</div>
+        <div class="timeline-desc">Contributed to restructuring the IP allocation implementation to 
+          support future workspace-to-workspace communication and multi-hub scaling requirements. 
+          Established a foundational implementation that addresses IP exhaustion constraints and 
+          provides a baseline for subsequent networking enhancements and development stories.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-title">Internet Whitelisting – Feature Ownership & PI Planning</div>
+        <div class="timeline-desc">Took ownership of the Internet Whitelisting feature, helping 
+          expand the existing capabilities beyond HTTP/HTTPS to support additional customer 
+          requirements involving protocols such as SMTP and OneKafka. Refined the feature into 
+          actionable stories and prepared the implementation scope as part of the current PI planning.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-title">Technical Problem-Solving, Cross-Team Support & Knowledge Sharing</div>
+        <div class="timeline-desc">Resolved critical P0/P1 issues within short turnaround times, 
+          supported cross-team technical unblocking, stepped into additional technical responsibilities 
+          during team-member absences, and contributed to technical presentations and demonstrations for 
+          architects, business stakeholders and customers.</div>
+      </div>
+
+
+
+    </div>
+  </section>
+
+  <!-- ==================== TECHNICAL ==================== -->
+  <section class="section" id="technical">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--accent-2-glow)">⚡</div>
+      <div>
+        <h2>Technical Contributions</h2>
+        <p>Engineering impact across the stack</p>
+      </div>
+    </div>
+
+    <div class="achievements-list">
+
+      <div class="achievement-card impact-critical">
+        <div class="achievement-title">
+          🚀 Multi-Hub Scaling – End-to-End Feature Ownership
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li>Took ownership of the Multi-Hub Scaling feature and drove its refinement from an overall feature requirement into multiple actionable development stories.</li>
+            <li>Evaluated technical possibilities, implementation constraints, dependencies and cost considerations to establish a practical implementation strategy.</li>
+            <li>Prepared the feature scope and story breakdown ahead of PI Planning, helping the team enter planning with a clearer understanding of the required work.</li>
+            <li>Contributed to key implementation areas, including IPAM allocation, workspace deployment across newly introduced hubs and routing between the relevant cloud and edge VNets.</li>
+            <li>Thoroughly tested the implementation and supported the feature through its delivery stages.</li>
+            <li>The feature is nearing completion, with one remaining story before the planned customer rollout.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          
+          <span class="tag tag-impact">High Impact</span>
+          <span class="tag tag-category">Backend</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-high">
+        <div class="achievement-title">
+         🚀 Reusable Rule Expiration Notification Framework
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li>Designed and implemented a generic notification mechanism to address the absence of proactive notifications for expiring and expired whitelisting rules.</li>
+            <li>Introduced a staged notification approach, providing customers with advance warnings (including two-week and one-week reminders) followed by an expiration notification.</li>
+            <li>Consolidated relevant rule and workspace information into structured email notifications to improve customer awareness and transparency.</li>
+            <li>Developed the implementation as a reusable generic component, enabling other teams across the ART, including the CFT team, to adopt and extend the same mechanism.</li>
+            <li>Documented the component structure, extension approach and implementation guidance, including relevant references, to support adoption by other teams.</li>
+            <li>The reusable framework has created a foundation for extending expiration visibility into the customer portal in a future PI.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-impact">High Impact</span>
+          <span class="tag tag-category">Platform</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-high">
+        <div class="achievement-title">
+          On-Prem Upstream & Downstream Whitelisting – Customer Experience Improvement
+        </div>
+        <div class="achievement-description">
+         <ul>
+            <li>Identified a customer pain point where users lacked clarity on whether their on-prem whitelisting requests were intended for upstream or downstream connectivity.</li>
+            <li>Took the initiative to address this gap by separating the upstream and downstream whitelisting logic.</li>
+            <li>Restructured the affected service endpoints to ensure both request paths functioned as expected.</li>
+            <li>Collaborated with the frontend team to make the distinction clearly visible in the service catalogue.</li>
+            <li>Resolved a critical P0 issue affecting the existing endpoint implementation within a one-day turnaround, restoring the expected functionality.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-impact">High Impact</span>
+          <span class="tag tag-category">Backend</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">
+         🚀 IP Allocation – Foundational Networking Enhancement
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li>Worked on restructuring the IP allocation implementation to address limitations in the existing approach, where IP allocation was not sufficiently planned for future scaling requirements.</li>
+            <li>Considered upcoming networking capabilities, particularly workspace-to-workspace communication and Multi-Hub Scaling.</li>
+            <li>Addressed IP exhaustion considerations arising from the existing workspace allocation model and Azure platform constraints.</li>
+            <li>Established a foundational implementation that serves as a baseline for subsequent networking enhancements and dependent development stories.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+    
+          <span class="tag tag-impact">High Impact</span>
+          <span class="tag tag-category">Backend</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">
+          📝 Internet Whitelisting – Feature Ownership & Refinement
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li>Took ownership of the Internet Whitelisting feature to address evolving customer requirements beyond the existing HTTP/HTTPS-only capabilities.</li>
+            <li>Contributed to the expansion of the whitelisting scope to accommodate additional protocols and endpoints, including SMTP and OneKafka.</li>
+            <li>Evaluated the feature scope and dependencies and broke down the overall requirement into multiple actionable development stories.</li>
+            <li>Prepared the feature refinement ahead of PI Planning to support clearer implementation planning and execution in the current PI.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-quarter">Ongoing</span>
+          <span class="tag tag-impact">High Impact</span>
+          <span class="tag tag-category">Backend</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">
+         🚀 On-Prem Downstream Connectivity – POC Research & Technical Documentation
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li>Conducted initial technical research and exploration for the On-Prem Downstream connectivity proof of concept.</li>
+            <li>Worked closely with the solution architect to understand the proposed approach, evaluate implementation considerations and align on the technical direction.</li>
+            <li>Documented the end-to-end process, findings and relevant implementation steps to establish a reference for further technical evaluation.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-impact">Medium Impact</span>
+          <span class="tag tag-category">Backend</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">
+          🚀 Critical P0/P1 Issue Resolution
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li>Took up and resolved multiple high-priority P0/P1 issues across the project, prioritising customer and delivery impact.</li>
+            <li>Investigated the underlying causes, implemented corrective changes and worked towards restoring expected functionality within short turnaround times, including same-day and one-to-two-day resolutions where required.</li>
+            <li>Supported timely resolution of critical issues to minimise disruption to ongoing development and customer-facing activities.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-impact">High Impact</span>
+          <span class="tag tag-category">Platform</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">
+          🚀 Cross-Team Technical Support & Unblocking
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li>Extended technical support beyond my immediate team by resolving a time-sensitive issue for a colleague from another project, helping unblock customer-related progress.</li>
+            <li>Proactively took up an additional, architect-level technical story during a team member's absence, after completing my assigned work, and worked towards resolving the requirement within a tight iteration timeline.</li>
+            <li>Stepped beyond my assigned scope to support delivery continuity and address urgent team and customer needs.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-impact">Medium Impact</span>
+          <span class="tag tag-category">Platform</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">
+          🚀 Technical Reviews & Code Quality Improvements
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li>Participated in multiple pull request reviews, providing manual code-level feedback and suggestions to improve implementation quality, maintainability and consistency.</li>
+            <li>Used AI-assisted review as a supplementary check alongside manual technical evaluation, rather than relying on automated feedback alone.</li>
+            <li>Contributed to identifying potential improvements and strengthening code quality through collaborative reviews.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-impact">Medium Impact</span>
+          <span class="tag tag-category">Backend</span>
+        </div>
+      </div>
+
+
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">
+          🚀 Technical Presentations, Joint Reviews & System Demonstrations
+
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li>Presented multiple technical topics during Joint Reviews and participated in multiple System Demos.</li>
+            <li>Explained implementation approaches, technical progress and delivered functionality to architects, business stakeholders and customers.</li>
+            <li>Received positive feedback from stakeholders, demonstrating the ability to communicate technical concepts and project progress to different audiences.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-impact">Medium Impact</span>
+          <span class="tag tag-category">Backend</span>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- ==================== INNOVATION & AUTOMATION ==================== -->
+  <section class="section" id="innovation">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--accent-4-glow)">💡</div>
+      <div>
+        <h2>Innovation & Automation Initiatives</h2>
+        <p>Driving efficiency and forward-thinking solutions</p>
+      </div>
+    </div>
+
+    <div class="achievements-list">
+
+      <div class="achievement-card impact-critical">
+        <div class="achievement-title">
+          🤖 Automated Repository Documentation & Architecture Visibility
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li><strong>Problem:</strong> Understanding the networking repository requires manually exploring multiple files and tracing dependencies, making it difficult for developers and new joiners to get an overall picture.</li>
+            <li><strong>Proposed Solution:</strong> Automate repository analysis through the CI workflow to maintain updated documentation, resource mappings and Mermaid architecture diagrams.</li>
+            <li><strong>Expected Impact:</strong> Improve code discoverability, simplify onboarding and reduce manual effort in understanding repository structure and implementation logic.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-impact">In-Progress</span>
+          <span class="tag tag-category">Team-level Initiative</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-high">
+        <div class="achievement-title">
+          💡 Automated PI & Iteration Capacity Planning
+        </div>
+        <div class="achievement-description">
+          <ul>
+            <li><strong>Problem:</strong> Scrum Masters spend considerable time manually consolidating team availability, planned leaves and capacity during PI and iteration planning.</li>
+            <li><strong>Proposed Solution:</strong> Explore workflow automation and AI-assisted capabilities to consolidate availability information and simplify capacity calculations.</li>
+            <li><strong>Expected Impact:</strong> Reduce manual planning effort, improve capacity visibility and make PI and iteration planning more efficient across the ART.</li>
+          </ul>
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-impact">Proposed</span>
+          <span class="tag tag-category">ART level Initiative</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== NON-TECHNICAL ==================== -->
+  <section class="section" id="non-technical">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--accent-3-glow)">🤝</div>
+      <div>
+        <h2>Non-Technical Contributions</h2>
+        <p>Organizational impact beyond code</p>
+      </div>
+    </div>
+
+    <div class="achievements-list">
+
+      <div class="achievement-card impact-critical">
+        <div class="achievement-title">
+          🎯 Independent Ownership of Team Gratitude Day
+        </div>
+        <div class="achievement-description">
+          Independently drove and coordinated the entire Gratitude Day activity for Abhilash's team 
+          during his absence, taking responsibility for planning, coordination and execution to 
+          ensure the event ran smoothly.
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-category">Leadership</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-high">
+        <div class="achievement-title">
+          🧑‍🏫 Data COE Quarterly Town Halls & Team Engagement
+        </div>
+        <div class="achievement-description">
+          Collaborated with Nazneen in planning and conducting the Data COE team town halls 
+          across all three quarters. Contributed to presenting business and organisational updates, 
+          facilitating team engagement activities and ensuring smooth coordination of each session.
+
+
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-category">Leadership</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-high">
+        <div class="achievement-title">
+          🎯 Department Town Hall – Emina Visit
+        </div>
+        <div class="achievement-description">
+          Served as the Master of Ceremonies (MC) for the department town hall during the MBRDI visit. 
+          Additionally supported event preparation, logistics and on-ground coordination to 
+          facilitate the smooth execution of the event.
+        </div>
+        <div class="achievement-meta">
+
+          <span class="tag tag-category">Leadership</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">
+          🎯 Employee Engagement Committee – Marketplace Events
+        </div>
+        <div class="achievement-description">
+          Actively collaborated with the Employee Engagement Committee in supporting multiple 
+          marketplace events. Contributed to booth management, event logistics, theme planning, 
+          flyer preparation and communication activities, supporting both event preparation and execution.
+
+        </div>
+        <div class="achievement-meta">
+          
+          <span class="tag tag-category">Leadership</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">
+          🧑‍🏫 Team-Building & Virtual Engagement Initiatives
+        </div>
+        <div class="achievement-description">
+          Collaborated with Varshini to organise team-level engagement activities, 
+          including virtual coffee connects, storytelling sessions and informal interactions, 
+          encouraging team bonding and stronger interpersonal connections.
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-category">Engagement</span>
+        </div>
+      </div>
+
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">
+          🧑‍🏫 Toastmasters – Communication & Public Speaking Development
+        </div>
+        <div class="achievement-description">
+          Participated in a month-long Toastmasters initiative focused on strengthening communication, 
+          public speaking and presentation skills through impromptu speaking exercises and constructive feedback.
+          Received positive feedback from the Toastmasters lead on communication and presentation abilities, 
+          along with an invitation to be considered for future Toastmasters-related opportunities involving Mercedes-Benz.
+        </div>
+        <div class="achievement-meta">
+          <span class="tag tag-category">Leadership</span>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- ==================== APPRECIATIONS ==================== -->
+  <section class="section" id="appreciations">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--accent-4-glow)">⭐</div>
+      <div>
+        <h2>Appreciations & Recognition</h2>
+        <p>What colleagues and stakeholders said</p>
+      </div>
+    </div>
+
+    <div class="appreciations-grid">
+
+      <div class="appreciation-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="appreciation-text">
+          Hi Samiya, just wanted to let you know that you did a great job presenting the work!! 
+          Very clear and understandable, as well as the spirit you convey ❤️
+        </p>
+        <div class="appreciation-from">
+          <div class="appreciation-avatar" style="background:var(--gradient-1)">JD</div>
+          <div>
+            <div class="appreciation-name">Christiane Glatz</div>
+            <div class="appreciation-role">Business Owner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="appreciation-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="appreciation-text">
+          Really cool and engaged presentation of the multiple features, Samiya :).
+          You really have great presentation skills 
+        </p>
+        <div class="appreciation-from">
+          <div class="appreciation-avatar" style="background:var(--gradient-2)">AS</div>
+          <div>
+            <div class="appreciation-name">Ana Nicolaescu</div>
+            <div class="appreciation-role">Project Manager</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="appreciation-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="appreciation-text">
+          Nisar, Samiya (623) 's presentation with a brief overview, demo and lot's of energy. Love it"
+        </p>
+        <div class="appreciation-from">
+          <div class="appreciation-avatar" style="background:var(--gradient-4)">RK</div>
+          <div>
+            <div class="appreciation-name">Anely</div>
+            <div class="appreciation-role">Scrum Master</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="appreciation-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="appreciation-text">
+          It's amazing how you present topcis, Nisar, Samiya (623) 💪
+
+        </p>
+        <div class="appreciation-from">
+          <div class="appreciation-avatar" style="background:var(--gradient-3)">MP</div>
+          <div>
+            <div class="appreciation-name">Roman Boll</div>
+            <div class="appreciation-role">Product Owner(FE team)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="appreciation-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="appreciation-text">
+          Yes, this just proofs, my concerns introducing a risk of DNS settings override were wrong and the solution is rock solid.
+          Once in a lifetime somebody caught me 😀
+        </p>
+        <div class="appreciation-from">
+          <div class="appreciation-avatar" style="background:var(--gradient-3)">MP</div>
+          <div>
+            <div class="appreciation-name">Reiner Schad</div>
+            <div class="appreciation-role">Architect</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="appreciation-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="appreciation-text">
+          Recieved a positive feedback from one of the customer regarding the private AKS setup integrated
+          in On-prem connectivity. And also received appreciation for making them understand the 
+          entire workflow soo smoothly without any complicated terms
+        </p>
+        <div class="appreciation-from">
+          <div class="appreciation-avatar" style="background:var(--gradient-3)">MP</div>
+          <div>
+            <div class="appreciation-name">Customer</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== GROWTH ==================== -->
+  <section class="section" id="growth">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--accent-1-glow)">📈</div>
+      <div>
+        <h2>Growth & 2027 Goals</h2>
+        <p>Skills developed and where I'm heading next</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:1rem;font-weight:600;">Skills Developed in 2026</h3>
+    <div class="growth-grid" style="margin-bottom:2.5rem;">
+
+      <div class="growth-card">
+        <h4>Feature Ownership & Solution Thinking</h4>
+        <p>Gained experience in feature refinement, evaluating technical approaches, identifying dependencies and breaking down requirements into actionable stories.</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="85%" style="background:var(--gradient-1)"></div></div>
+      </div>
+
+      <div class="growth-card">
+        <h4>Customer-Centric & Problem-Solving Mindset</h4>
+        <p>Improved my ability to understand requirements from the customer's perspective, identify pain points and contribute to solutions that address real customer needs. Also gained confidence in investigating complex issues and resolving critical blockers.</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="80%" style="background:var(--gradient-2)"></div></div>
+      </div>
+
+      <div class="growth-card">
+        <h4>Collaboration & Communication</h4>
+        <p>Strengthened my ability to work across teams, engage with architects and stakeholders, communicate technical solutions and contribute to team-level initiatives.</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="70%" style="background:var(--gradient-3)"></div></div>
+      </div>
+
+
+    </div>
+
+    <h3 style="margin-bottom:1rem;font-weight:600;">2027 Goals</h3>
+    <div class="achievements-list">
+      <div class="achievement-card impact-critical">
+        <div class="achievement-title">🎯 Goal 1: Broaden Leadership & Functional Exposure</div>
+        <div class="achievement-description">
+          Explore opportunities to take greater ownership of initiatives, contribute to requirement discussions, prioritisation and decision-making, and develop a stronger understanding of product and business perspectives.
+        </div>
+      </div>
+      <div class="achievement-card impact-high">
+        <div class="achievement-title">🎯 Goal 2: Build Hands-On AI Expertise</div>
+        <div class="achievement-description">
+         Deepen my practical knowledge of AI, LLMs and agentic workflows, and develop the skills to design and build AI-powered solutions.
+        </div>
+      </div>
+      <div class="achievement-card impact-medium">
+        <div class="achievement-title">🎯 Goal 3: Drive AI-Led Innovation</div>
+        <div class="achievement-description">
+         Take more initiative in identifying engineering challenges and building practical AI agents and automation solutions that create measurable value.
+        </div>
+      </div>
+       <div class="achievement-card impact-medium">
+        <div class="achievement-title">🎯 Goal 4: Maintain Strong Technical Foundations</div>
+        <div class="achievement-description">
+         Continue strengthening my understanding of cloud architecture, networking and system design so I can effectively contribute to technical discussions and solution decisions.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div class="edit-hint">
+  Edit <code>index.html</code> to replace placeholder text with your achievements &bull; Print-friendly with Ctrl+P
+</div>
+
+<script>
+  // Tab navigation
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Animate skill bars on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.width;
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.skill-fill').forEach(el => observer.observe(el));
+
+  // Floating particles
+  const container = document.getElementById('particles');
+  const colors = ['#6366f1','#06b6d4','#f59e0b','#10b981'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (15 + Math.random() * 25) + 's';
+    p.style.animationDelay = -(Math.random() * 30) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+    container.appendChild(p);
+  }
+</script>
+
+</body>
+</html>
